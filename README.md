@@ -2,37 +2,33 @@
 
 # Mark Your Target
 
-A WoW: Forever add-on by **Goshdev** for finding named mobs, keeping a reusable targeting macro on your bar, and cycling through a saved list. Open `/myt` to save one name or build a list.
+Mark Your Target saves you from editing the same targeting macro every time you hunt a different mob in WoW: Forever. Type `/myt`, pick a name, and save it. If you’re working on a quest with several mobs, save their names as a list.
 
 [CurseForge](https://www.curseforge.com/wow/addons/mark-your-target) · [GitHub releases](https://github.com/grzelu1301/mark-your-target/releases/latest) · [Wago](https://addons.wago.io/addons/mark-your-target) · [Project site](https://grzelu1301.github.io/mark-your-target/)
 
-## Use it in game
+## Set up the macro
 
-1. Open the editor with `/myt` or click the crosshair on the minimap or in MinimapButtonButton.
-2. Type an NPC name or choose a suggestion. For example, `Ghostm` finds **Ghostmaw** in Riverglades. Exact matches come first, followed by other matches from your zone, then the rest. **All zones** ranks results without the zone preference. Use **Show more** to browse past the first ten.
-3. Press **Save** out of combat. The add-on creates or updates **Mark Your Target** with the Hunter’s Mark icon and selects it in WoW’s Macros window. Drag it onto an action bar to use it.
+1. Type `/myt` or click the crosshair on the minimap or in MinimapButtonButton.
+2. Enter a name, or pick a suggestion. Try `Ghostm` for **Ghostmaw** in Riverglades. Exact matches come first, then matches from your zone. Check **All zones** to search without the local preference, or click **Show more** to go past the first ten results.
+3. Click **Save** out of combat. Drag **Mark Your Target** from WoW’s Macros window to your action bar. You can keep that slot whenever you change the name or list.
 
-If you already know the name, type `/myt Ghostmaw` out of combat to save it directly in chat. Use `/macro` to find the macro after creating it this way.
+If you already know the name, enter `/myt Ghostmaw` in chat out of combat. Use `/macro` to find the saved macro. When you use it, it clears your current target, searches for the name you entered, and puts a skull and ping on a living match if WoW allows it.
 
-The macro clears your old target, looks for the name you picked, clears a dead match, then tries to skull-mark and ping a living target using WoW’s macro commands.
+## Save a list and cycle through it
 
-## Target lists
+Enter the first name in `/myt` and click **Add to list**. For additional names, click a suggestion or type a name and click **Add**. Use **Remove** to drop a name, then click **Save list**. The macro tries exact names in order and marks and pings the first living match in range. WoW’s 255-byte macro limit determines how many names fit.
 
-Open `/myt`, type or select a name, and click **Add to list**. After the first entry, click a suggestion to add it directly, or type a name and click **Add**. Use **Remove** to revise the list. **Save list** updates the existing macro and opens WoW's Macros window. If the macro is already on your action bar, keep using that slot.
-
-The saved macro tries exact names in list order, then skull-marks and pings the first living match in range. WoW limits the macro to 255 bytes, so the number of names that fit depends on their length.
-
-For **Cycle Targets**, save a list of at least two names in `/myt`. Open **Keybindings** and click the field next to **Cycle Targets** to assign a key. The panel shows how many saved targets are available. Each press tries the next listed name, even if the previous name was out of range. Each entry has its own raid marker. Normal WoW targeting and marking permissions apply.
+To try one name at a time, save at least two names and open **Keybindings** in `/myt`. Bind **Cycle Targets**. Each press tries the next name with a different raid marker. If one mob is out of range, press again for the next name.
 
 ## Quick Target
 
-Type `/mytgt Ghostmaw` out of combat, then press the **Quick Target** key or click the button. This is independent of anything saved through `/myt`. The **Keybindings** panel shows the prepared target. To assign a key, open **Keybindings** in `/myt` and click the field next to **Quick Target**. Both actions are also under **Options → Keybindings → Mark Your Target**. This uses no saved macro slot.
+For a one-off search, type `/mytgt Ghostmaw` out of combat and click **Quick Target** or press its key if you’ve set one. This takes no macro slot. The **Keybindings** panel in `/myt` shows which name is ready and lets you assign a key. The bindings also appear under **Options → Keybindings → Mark Your Target**.
 
-Use `/mytgt [@target]` to prepare your selected NPC or player, or `/myt [@target]` to update the saved macro. If pings are off, check **Enable Pings** in **Options → Ping System**.
+Use `/mytgt [@target]` to prepare your current NPC or player target. To save that name to your macro, use `/myt [@target]`. If you want to send pings, check **Enable Pings** under **Options → Ping System**.
 
 ## Install
 
-Unzip the release into `World of Warcraft/_forever_/Interface/AddOns/` so that `MarkYourTarget/MarkYourTarget.toc` is directly inside `AddOns`. Restart WoW after installing or upgrading to v1.5.0 so the client picks up the new keybinding and icon files. The add-on targets **WoW: Forever 1.60.1**. MinimapButtonButton is optional.
+This release is for **WoW: Forever 1.60.1**. Extract the ZIP into `World of Warcraft/_forever_/Interface/AddOns/`. The file `MarkYourTarget.toc` should be inside the `MarkYourTarget` folder. Fully restart WoW after installing or updating to v1.5.0 so the new keybindings load. MinimapButtonButton is optional.
 
 ## Screenshots
 
@@ -50,7 +46,7 @@ Unzip the release into `World of Warcraft/_forever_/Interface/AddOns/` so that `
 
 ## NPC data
 
-The add-on ships with 10,312 distinct English NPC names backed by Forever spawn records or player observations. 10,059 names have zone data. Coverage depends on the records available, and you can always enter a name manually. See the [data sources, verification, and rebuild steps](DATA-CREDITS.md).
+The picker includes 10,312 English NPC names from Forever spawn records and player sightings. Of those, 10,059 have zone data. You can type any name if it’s missing from the suggestions. See the [data sources, verification, and rebuild steps](DATA-CREDITS.md).
 
 The add-on code is licensed under [GPLv3](LICENSE.md).
 
